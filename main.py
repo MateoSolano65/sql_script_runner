@@ -411,6 +411,7 @@ class SQLScriptRunner:
                 logger.info(f"Ejecución completada:")
                 logger.info(f"  ✓ Scripts ejecutados exitosamente: {executed}")
                 logger.info(f"  ✗ Scripts fallidos: {failed}")
+                logger.info("Base de datos utilizada: " + self.connection_string.split(';')[1].split('=')[1])
             logger.info("=" * 80)
             
         finally:
