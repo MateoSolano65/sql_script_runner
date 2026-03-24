@@ -1,0 +1,45 @@
+"""
+Configuración del ejecutor de scripts SQL
+"""
+
+import os
+from pathlib import Path
+
+# Cadena de conexión por defecto
+# Reemplaza (user) y (contraseña) con tus credenciales reales
+DEFAULT_CONNECTION_STRING = (
+    "Server=sipae-sql-server-dev-saroa.database.windows.net;"
+    "Database=dev_sipae_restored;"
+    "User Id=(user);"
+    "Password=(contraseña);"
+    "Encrypt=True;"
+    "TrustServerCertificate=False;"
+    "Connection Timeout=30;"
+)
+
+# Directorio de scripts (relativo a este archivo)
+# SCRIPTS_DIRECTORY = Path(__file__).parent.parent / 'scripts'
+
+# Directorio de scripts (ruta absoluta fija)
+SCRIPTS_DIRECTORY = Path(r'C:\ruta-de-la-carpeta-de-scripts\scripts')
+
+
+def get_connection_string() -> str:
+    """
+    Obtiene la cadena de conexión desde variables de entorno o usa la predeterminada.
+    
+    Returns:
+        Cadena de conexión a SQL Server
+    """
+    return os.getenv('SQL_CONNECTION_STRING', DEFAULT_CONNECTION_STRING)
+
+
+def get_scripts_directory() -> Path:
+    """
+    Obtiene el directorio donde se encuentran los scripts SQL.
+    
+    Returns:
+        Path al directorio de scripts
+    """
+    return SCRIPTS_DIRECTORY
+
